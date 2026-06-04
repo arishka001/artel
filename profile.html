@@ -1,0 +1,288 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:#F7F3F0}
+
+/* NAV — лён, скруглён снизу, тень */
+.nav{background:#F7F3F0;border-radius:0 0 16px 16px;box-shadow:0 4px 16px rgba(60,40,40,.1);padding:0 40px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nlogo{font-size:16px;font-weight:700;color:#3a3a3a;letter-spacing:.04em}
+.nlinks{display:flex;gap:24px;align-items:center}
+.nlink{font-size:12px;color:#888;font-weight:500;transition:color .2s}
+.nlink:hover{color:#722F37}
+.nlink.on{color:#3a3a3a}
+.nav-badge{font-size:9px;background:#722F37;color:#f5c0b8;padding:2px 5px;border-radius:3px;margin-left:3px;font-weight:600}
+.nav-ava{width:30px;height:30px;border-radius:50%;background:#722F37;color:#F7F3F0;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* COVER */
+.cover{background:#722F37;height:130px;position:relative;overflow:hidden}
+.cover::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(247,243,240,.04) 0,rgba(247,243,240,.04) 1px,transparent 0,transparent 18px)}
+
+/* PROFILE HEAD AREA */
+.phead-wrap{background:#F7F3F0;padding:0 40px}
+.phead{display:flex;align-items:flex-start;gap:20px;padding-bottom:20px}
+.ava-wrap{flex-shrink:0;margin-top:-46px;position:relative;z-index:2}
+.ava{width:92px;height:92px;border-radius:50%;background:#E0D5C8;border:4px solid #F7F3F0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#722F37}
+.pinfo{padding-top:12px;flex:1}
+.pname{font-size:20px;font-weight:700;color:#3a3a3a;margin-bottom:4px}
+.pcity{font-size:12px;color:#999;display:flex;align-items:center;gap:5px}
+.pcity svg{color:#B3542A}
+.pbtns{display:flex;flex-direction:column;gap:8px;padding-top:12px;flex-shrink:0}
+.btn-rust{background:#B3542A;color:#F7F3F0;border:none;padding:9px 20px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s}
+.btn-rust:hover{background:#9a4522}
+.btn-out-rust{background:transparent;color:#B3542A;border:1.5px solid #B3542A;padding:8px 20px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s}
+.btn-out-rust:hover{background:#B3542A;color:#F7F3F0}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;padding:16px 40px 40px;background:#F7F3F0}
+.col>*{margin-bottom:12px}
+
+/* BOX */
+.box{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:18px}
+.boxtitle{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#B3542A;margin-bottom:14px;font-weight:700}
+
+/* INFO */
+.irow{margin-bottom:10px}
+.irow:last-child{margin-bottom:0}
+.ilbl{font-size:10px;color:#bbb;margin-bottom:2px;font-weight:500}
+.ival{font-size:12px;color:#3a3a3a;font-weight:500}
+
+/* SPECIALTIES — flex-wrap с SVG иконками */
+.specs{display:flex;flex-wrap:wrap;gap:7px}
+.spec-tag{display:inline-flex;align-items:center;gap:6px;background:#F7F3F0;border:.5px solid rgba(60,60,60,.12);border-radius:20px;padding:5px 10px 5px 7px;font-size:11px;color:#3a3a3a;font-weight:500}
+.spec-tag.main{background:#722F37;color:#F7F3F0;border-color:#722F37}
+.spec-tag.main svg path,.spec-tag.main svg rect,.spec-tag.main svg circle,.spec-tag.main svg polyline,.spec-tag.main svg line{stroke:#F7F3F0!important}
+.spec-ico{width:18px;height:18px;flex-shrink:0}
+
+/* SOCIALS — hover copy */
+.soc-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .18s;position:relative;group:true}
+.soc-row:hover{background:#F7F3F0}
+.soc-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.soc-txt{font-size:12px;color:#555;font-weight:500;flex:1}
+.copy-btn{opacity:0;transition:opacity .2s;background:#E0D5C8;border:none;border-radius:6px;padding:4px 8px;font-size:10px;color:#B3542A;cursor:pointer;font-weight:600;font-family:inherit;white-space:nowrap}
+.soc-row:hover .copy-btn{opacity:1}
+
+/* ABOUT */
+.about-txt{font-size:12px;color:#555;line-height:1.75;font-weight:400}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(60,60,60,.07);border-radius:10px;overflow:hidden}
+.stat{background:#fff;padding:14px;text-align:center}
+.snum{font-size:22px;font-weight:700;color:#722F37}
+.slbl{font-size:9px;color:#bbb;margin-top:2px;font-weight:500;letter-spacing:.03em}
+
+/* EVENTS */
+.evlist{display:flex;flex-direction:column;gap:8px}
+.ev{display:flex;align-items:center;gap:12px;background:#F7F3F0;border-radius:10px;padding:10px 12px}
+.evd{width:36px;height:36px;background:#722F37;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.evd.past{background:#c0b8b0}
+.evday{font-size:13px;font-weight:700;color:#F7F3F0;line-height:1}
+.evmon{font-size:8px;color:rgba(247,243,240,.7);text-transform:uppercase;font-weight:600}
+.evn{font-size:12px;font-weight:600;color:#3a3a3a;margin-bottom:2px}
+.evt{font-size:10px;color:#B3542A;font-weight:500}
+.ev-action{margin-left:auto;flex-shrink:0}
+.btn-ev{background:#B3542A;color:#F7F3F0;border:none;padding:6px 12px;border-radius:7px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s}
+.btn-ev:hover{background:#9a4522}
+.btn-ev-out{background:transparent;color:#B3542A;border:1px solid #B3542A;padding:6px 12px;border-radius:7px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s}
+.btn-ev-out:hover{background:#B3542A;color:#F7F3F0}
+
+/* ARTICLES */
+.artlist{display:flex;flex-direction:column;gap:8px}
+.art{display:flex;align-items:center;gap:12px;background:#F7F3F0;border-radius:10px;padding:10px 14px}
+.artt{font-size:12px;font-weight:600;color:#3a3a3a;margin-bottom:3px;line-height:1.4}
+.artd{font-size:10px;color:#bbb;font-weight:500}
+.artbadge{font-size:10px;background:#E0D5C8;color:#B3542A;padding:3px 9px;border-radius:5px;margin-left:auto;flex-shrink:0;font-weight:600}
+
+.jdate{font-size:11px;color:#bbb;text-align:center;padding:4px 0;font-weight:500}
+</style>
+
+<div style="background:#F7F3F0;min-height:100vh">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nlogo">Артель</div>
+  <div class="nlinks">
+    <span class="nlink on">Главная</span>
+    <span class="nlink">Сообщество</span>
+    <span class="nlink">Клубный дом</span>
+    <span class="nlink">Медиапортал</span>
+    <span class="nlink">Образование<span class="nav-badge">скоро</span></span>
+    <span class="nlink">Маркетплейс<span class="nav-badge">скоро</span></span>
+  </div>
+  <div class="nav-ava">МК</div>
+</nav>
+
+<!-- COVER -->
+<div class="cover"></div>
+
+<!-- PROFILE HEAD -->
+<div class="phead-wrap">
+  <div class="phead">
+    <div class="ava-wrap">
+      <div class="ava">МК</div>
+    </div>
+    <div class="pinfo">
+      <div class="pname">Мария Кузнецова</div>
+      <div class="pcity">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B3542A" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Москва
+      </div>
+    </div>
+    <div class="pbtns">
+      <button class="btn-rust">✏ Редактировать профиль</button>
+      <button class="btn-out-rust">＋ Пригласить на мероприятие</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="col">
+
+    <div class="box">
+      <div class="boxtitle">Личные данные</div>
+      <div class="irow"><div class="ilbl">ФИО</div><div class="ival">Кузнецова Мария Андреевна</div></div>
+      <div class="irow"><div class="ilbl">Почта</div><div class="ival">maria.k@mail.ru</div></div>
+      <div class="irow"><div class="ilbl">Телефон</div><div class="ival">+7 916 000 00 00</div></div>
+      <div class="irow"><div class="ilbl">Дата рождения</div><div class="ival">12 марта 1988</div></div>
+      <div class="irow"><div class="ilbl">Город</div><div class="ival">Москва</div></div>
+    </div>
+
+    <div class="box">
+      <div class="boxtitle">Специальности</div>
+      <div class="specs">
+
+        <div class="spec-tag main">
+          <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="#F7F3F0" stroke-width="1.8">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+          </svg>
+          Дизайнер
+        </div>
+
+        <div class="spec-tag">
+          <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          Модельер
+        </div>
+
+        <div class="spec-tag">
+          <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8">
+            <line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>
+          </svg>
+          Конструктор
+        </div>
+
+        <div class="spec-tag">
+          <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+          Швея
+        </div>
+
+        <div class="spec-tag">
+          <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Инженер
+        </div>
+
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="boxtitle">Соцсети</div>
+      <div class="soc-row">
+        <div class="soc-ico" style="background:#E8F4FD">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#2B9FD8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.2-.04-.28-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.07-.78 4.19-1.82 6.98-3.02 8.38-3.6 3.99-1.66 4.82-1.95 5.36-1.96.12 0 .38.03.55.18.14.13.18.3.2.43-.02.07-.02.13-.03.27z"/></svg>
+        </div>
+        <span class="soc-txt">@maria_kuz</span>
+        <button class="copy-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('@maria_kuz')">Копировать</button>
+      </div>
+      <div class="soc-row">
+        <div class="soc-ico" style="background:#EEF2FB">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#4C75A3"><path d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.714-2.695 4.479-.511.512-.743.675-1.022.675-.139 0-.341-.163-.341-.628V6.855c0-.558-.161-.806-.626-.806H9.642c-.348 0-.558.258-.558.504 0 .528.79.65.871 2.138v3.228c0 .707-.128.836-.407.836-.743 0-2.551-2.726-3.622-5.845-.21-.607-.421-.853-.982-.853H2.752c-.627 0-.752.295-.752.619 0 .582.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.853v-1.966c0-.626.133-.752.574-.752.325 0 .883.163 2.183 1.417 1.486 1.486 1.731 2.153 2.567 2.153h2.192c.626 0 .939-.313.759-.931-.197-.615-.907-1.51-1.849-2.569-.512-.604-1.277-1.254-1.51-1.579-.325-.419-.231-.604 0-.976.001 0 2.672-3.761 2.95-5.037z"/></svg>
+        </div>
+        <span class="soc-txt">vk.com/mariakuz</span>
+        <button class="copy-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('vk.com/mariakuz')">Копировать</button>
+      </div>
+    </div>
+
+    <div class="jdate">В Артели с января 2025</div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="col">
+
+    <div class="box">
+      <div class="boxtitle">О себе</div>
+      <div class="about-txt">12 лет в индустрии моды. Работаю с малыми производствами, помогаю выстроить процесс от эскиза до образца. Люблю сложные технические задачи — особенно когда нужно найти баланс между дизайном и технологичностью.<br><br>Веду собственное ателье, периодически преподаю конструирование.</div>
+    </div>
+
+    <div class="box">
+      <div class="boxtitle">Активность</div>
+      <div class="stats">
+        <div class="stat"><div class="snum">14</div><div class="slbl">мероприятий</div></div>
+        <div class="stat"><div class="snum">3</div><div class="slbl">публикации</div></div>
+        <div class="stat"><div class="snum">28</div><div class="slbl">знакомств</div></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="boxtitle">Мероприятия</div>
+      <div class="evlist">
+        <div class="ev">
+          <div class="evd">
+            <div class="evday">14</div>
+            <div class="evmon">июн</div>
+          </div>
+          <div style="flex:1">
+            <div class="evn">Разбор производственных кейсов</div>
+            <div class="evt">Мастермайнд</div>
+          </div>
+          <div class="ev-action">
+            <button class="btn-ev">Записаться</button>
+          </div>
+        </div>
+        <div class="ev">
+          <div class="evd past">
+            <div class="evday">02</div>
+            <div class="evmon">май</div>
+          </div>
+          <div style="flex:1">
+            <div class="evn">Нетворкинг: весенний сезон</div>
+            <div class="evt" style="color:#aaa">Встреча</div>
+          </div>
+          <div class="ev-action">
+            <button class="btn-ev-out">Узнать подробнее</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="boxtitle">Публикации</div>
+      <div class="artlist">
+        <div class="art">
+          <div style="flex:1">
+            <div class="artt">Как выстроить процесс от эскиза до образца за 2 недели</div>
+            <div class="artd">15 апреля 2026</div>
+          </div>
+          <div class="artbadge">Статья</div>
+        </div>
+        <div class="art">
+          <div style="flex:1">
+            <div class="artt">Ошибки начинающих конструкторов: личный опыт</div>
+            <div class="artd">10 февраля 2026</div>
+          </div>
+          <div class="artbadge">Колонка</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

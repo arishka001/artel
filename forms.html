@@ -1,0 +1,272 @@
+
+<h2 class="sr-only">Формы входа и регистрации Артели</h2>
+<style>
+.pg{background:#E0D5C8;padding:32px 16px;display:flex;flex-direction:column;gap:48px}
+.card{background:#F7F3F0;border-radius:16px;overflow:hidden;max-width:400px;margin:0 auto;width:100%}
+.card-top{background:#722F37;padding:28px 28px 24px;position:relative;overflow:hidden}
+.card-top::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(247,243,240,.05) 0,rgba(247,243,240,.05) 1px,transparent 0,transparent 16px)}
+.top-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#e8b8b0;margin-bottom:8px;position:relative;z-index:1}
+.top-title{font-size:22px;font-weight:500;color:#F7F3F0;position:relative;z-index:1;line-height:1.2}
+.top-sub{font-size:12px;color:#d0a49c;margin-top:6px;position:relative;z-index:1;line-height:1.5}
+.logo-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;position:relative;z-index:1}
+.logo-txt{color:#F7F3F0;font-size:15px;font-weight:500;letter-spacing:.06em}
+
+.card-body{padding:24px 28px 28px}
+
+.field{margin-bottom:16px}
+.field:last-of-type{margin-bottom:20px}
+.lbl{font-size:11px;color:#888;margin-bottom:5px;display:block;letter-spacing:.02em}
+.inp{width:100%;background:#fff;border:0.5px solid rgba(60,60,60,.15);border-radius:8px;padding:10px 12px;font-size:13px;color:#3a3a3a;outline:none;font-family:inherit}
+.inp-row{position:relative}
+.inp-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:15px;color:#bbb}
+
+.divrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.hint{font-size:10px;color:#B3542A;text-align:right;margin-top:-10px;margin-bottom:16px;cursor:pointer}
+
+.btn-main{width:100%;background:#722F37;color:#F7F3F0;border:none;padding:12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;margin-bottom:14px}
+.btn-out{width:100%;background:transparent;color:#722F37;border:0.5px solid #722F37;padding:11px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.divider{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.div-line{flex:1;height:0.5px;background:rgba(60,60,60,.12)}
+.div-txt{font-size:11px;color:#bbb}
+
+.foot{text-align:center;font-size:11px;color:#888;margin-top:16px}
+.foot a{color:#722F37;font-weight:500}
+
+.steps{display:flex;align-items:center;gap:6px;margin-bottom:20px}
+.step{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.step.done{background:#722F37;color:#F7F3F0}
+.step.active{background:#722F37;color:#F7F3F0;box-shadow:0 0 0 3px rgba(114,47,55,.2)}
+.step.idle{background:#E0D5C8;color:#999}
+.step-line{flex:1;height:1px;background:#E0D5C8}
+.step-line.done{background:#722F37}
+.steps-lbl{display:flex;justify-content:space-between;margin-top:6px;margin-bottom:20px}
+.slbl{font-size:9px;color:#bbb;text-align:center;flex:1}
+.slbl.active{color:#722F37;font-weight:500}
+
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:16px}
+.spec-btn{background:#fff;border:0.5px solid rgba(60,60,60,.12);border-radius:8px;padding:10px 12px;font-size:11px;color:#3a3a3a;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:inherit}
+.spec-btn.sel{background:#722F37;color:#F7F3F0;border-color:#722F37}
+.spec-btn i{font-size:14px}
+
+.tarea{width:100%;background:#fff;border:0.5px solid rgba(60,60,60,.15);border-radius:8px;padding:10px 12px;font-size:13px;color:#3a3a3a;outline:none;font-family:inherit;resize:none;line-height:1.5}
+</style>
+
+<div class="pg">
+
+  <!-- ФОРМА ВХОДА -->
+  <div class="card">
+    <div class="card-top">
+    
+      <div class="top-label">Добро пожаловать</div>
+      <div class="top-title">Войти в аккаунт</div>
+      <div class="top-sub">Рады снова видеть вас в сообществе</div>
+    </div>
+
+    <div class="card-body">
+      <div class="field">
+        <label class="lbl">Электронная почта</label>
+        <div class="inp-row">
+          <input class="inp" type="email" placeholder="your@mail.ru" style="padding-right:36px">
+          <i class="ti ti-mail inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Пароль</label>
+        <div class="inp-row">
+          <input class="inp" type="password" placeholder="••••••••" style="padding-right:36px">
+          <i class="ti ti-eye inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="hint">Забыли пароль?</div>
+
+      <button class="btn-main">
+        <i class="ti ti-login" aria-hidden="true"></i> Войти
+      </button>
+
+      
+
+     
+
+      <div class="foot">Нет аккаунта? <a href="#">Зарегистрироваться</a></div>
+    </div>
+  </div>
+
+  <!-- ФОРМА РЕГИСТРАЦИИ — ШАГ 1 -->
+  <div class="card">
+    <div class="card-top">
+     
+      <div class="top-label">Создание аккаунта</div>
+      <div class="top-title">Шаг 1 из 2</div>
+      <div class="top-sub">Базовые данные — займёт меньше минуты</div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="steps">
+        <div class="step active">1</div>
+        <div class="step-line"></div>
+        <div class="step idle">2</div>
+      </div>
+      <div class="steps-lbl">
+        <span class="slbl active">Личные данные</span>
+        <span class="slbl">О себе</span>
+      </div>
+
+      
+      <div class="field">
+       <div class="divrow">
+        <div class="field" style="margin-bottom:0">
+            <label class="lbl">Фамилия</label>
+        <input class="inp" type="text" placeholder="Иванова">
+        </div>
+        <div class="field" style="margin-bottom:0">
+           <label class="lbl">Имя</label>
+        <input class="inp" type="text" placeholder="Мария">
+        </div>
+      </div>
+      </div>
+
+
+      <div class="field">
+        <label class="lbl">Электронная почта</label>
+        <div class="inp-row">
+          <input class="inp" type="email" placeholder="your@mail.ru" style="padding-right:36px">
+          <i class="ti ti-mail inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="divrow">
+        <div class="field" style="margin-bottom:0">
+          <label class="lbl">Телефон</label>
+          <input class="inp" type="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="lbl">Дата рождения</label>
+          <input class="inp" type="text" placeholder="ДД.ММ.ГГГГ">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label class="lbl">Город</label>
+        <div class="inp-row">
+          <input class="inp" type="text" placeholder="Москва" style="padding-right:36px">
+          <i class="ti ti-map-pin inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Пароль</label>
+        <div class="inp-row">
+          <input class="inp" type="password" placeholder="Минимум 8 символов" style="padding-right:36px">
+          <i class="ti ti-eye inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+       <div class="field">
+        <label class="lbl">Подтвердите пароль</label>
+        <div class="inp-row">
+          <input class="inp" type="password" placeholder="Минимум 8 символов" style="padding-right:36px">
+          <i class="ti ti-eye inp-ico" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <button class="btn-main">Далее →</button>
+
+      <div class="foot">Уже есть аккаунт? <a href="#">Войти</a></div>
+    </div>
+  </div>
+
+  <!-- ФОРМА РЕГИСТРАЦИИ — ШАГ 2 -->
+  <div class="card">
+    <div class="card-top">
+      
+      <div class="top-label">Создание аккаунта</div>
+      <div class="top-title">Шаг 2 из 2</div>
+      <div class="top-sub">Расскажите о себе — это будет на вашем профиле</div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="steps">
+        <div class="step done"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i>1</div>
+        <div class="step-line done"></div>
+        <div class="step active">2</div>
+      </div>
+      <div class="steps-lbl">
+        <span class="slbl" style="color:#3a3a3a">Личные данные</span>
+        <span class="slbl active">О себе</span>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Специальности — выберите все подходящие</label>
+        <div class="spec-grid">
+          <button class="spec-btn sel">
+            <i class="ti ti-pencil" aria-hidden="true"></i> Дизайнер
+          </button>
+          <button class="spec-btn">
+            <i class="ti ti-scissors" aria-hidden="true"></i> Швея
+          </button>
+          <button class="spec-btn sel">
+            <i class="ti ti-ruler" aria-hidden="true"></i> Модельер
+          </button>
+          <button class="spec-btn">
+            <i class="ti ti-settings" aria-hidden="true"></i> Инженер
+          </button>
+          <button class="spec-btn">
+            <i class="ti ti-shirt" aria-hidden="true"></i> Конструктор
+          </button>
+          <button class="spec-btn">
+            <i class="ti ti-building-store" aria-hidden="true"></i> Байер
+          </button>
+          <button class="spec-btn">
+            <i class="ti ti-chart-bar" aria-hidden="true"></i> Маркетолог
+          </button>
+          
+          <div style="position:relative;">
+  <input
+    type="text"
+    placeholder="Другое"
+    style="width:100%;height:38px;border:1px dashed #B3542A;border-radius:10px;padding:0 38px 0 12px;font-size:12px;background:#fff;"
+  >
+
+  <i class="ti ti-pencil"
+     style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:#B3542A;pointer-events:none;">
+  </i>
+</div>
+          
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">О себе</label>
+        <textarea class="tarea" rows="3" placeholder="Расскажите коротко — кто вы, чем занимаетесь, что вас привело в Артель"></textarea>
+      </div>
+
+     <div class="field" style="margin-bottom:20px">
+    <label class="lbl">Ссылка на соцсеть (необязательно)</label>
+
+    <div class="inp-row">
+        <input class="inp" type="text" placeholder="t.me/username или vk.com/..." style="padding-right:36px">
+        <i class="ti ti-link inp-ico" aria-hidden="true"></i>
+    </div>
+
+   <button type="button"
+    style="margin-top:8px;background:none;border:none;padding:0;color:#B3542A;font-size:11px;font-weight:500;cursor:pointer;">
+    + Добавить соцсеть
+</button>
+</div>
+
+      <button class="btn-main">
+        <i class="ti ti-confetti" aria-hidden="true"></i> Создать профиль
+      </button>
+
+      <div style="text-align:center;margin-top:10px">
+        <span style="font-size:11px;color:#B3542A;cursor:pointer">← Назад</span>
+      </div>
+    </div>
+  </div>
+
+</div>
