@@ -1,0 +1,1078 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:#F7F3F0;font-size:13px}
+
+/* NAV */
+.nav{background:#F7F3F0;border-radius:0 0 16px 16px;box-shadow:0 4px 18px rgba(60,40,40,.1);padding:0 32px;height:50px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nlogo{font-size:15px;font-weight:700;color:#3a3a3a;letter-spacing:.04em}
+.nlinks{display:flex;gap:20px;align-items:center}
+.nlink{font-size:11px;color:#888;font-weight:500}
+.nlink.on{color:#3a3a3a}
+.nb{font-size:9px;background:#722F37;color:#f5c0b8;padding:1px 5px;border-radius:3px;margin-left:2px;font-weight:600}
+.nav-ava{width:28px;height:28px;border-radius:50%;background:#722F37;color:#F7F3F0;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.nav-btn{background:#B3542A;color:#F7F3F0;border:none;padding:7px 14px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* HERO */
+.hero{background:#722F37;padding:52px 32px 60px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(247,243,240,.04) 0,rgba(247,243,240,.04) 1px,transparent 0,transparent 18px)}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;position:relative;z-index:1}
+.hero-lbl{font-size:10px;letter-spacing:.14em;color:#e8b8b0;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.hero-tit{font-size:28px;font-weight:700;color:#F7F3F0;line-height:1.25;margin-bottom:12px}
+.hero-sub{font-size:12px;color:#d0a49c;line-height:1.7;margin-bottom:20px}
+.hero-btns{display:flex;gap:10px}
+.btn-white{background:#F7F3F0;color:#722F37;border:none;padding:10px 20px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-ghost{background:transparent;color:#F7F3F0;border:1.5px solid rgba(247,243,240,.4);padding:9px 20px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* HERO RIGHT — участники превью */
+.hero-people{background:rgba(247,243,240,.08);border-radius:14px;padding:16px;border:.5px solid rgba(247,243,240,.15)}
+.hp-title{font-size:10px;color:#e8b8b0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+.hp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.hp-card{background:rgba(247,243,240,.1);border-radius:10px;padding:10px 8px;text-align:center;border:.5px solid rgba(247,243,240,.12)}
+.hp-ava{width:32px;height:32px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#F7F3F0}
+.hp-name{font-size:9px;color:#F7F3F0;font-weight:600;margin-bottom:2px}
+.hp-spec{font-size:8px;color:#e8b8b0}
+.hp-more{text-align:center;font-size:10px;color:#e8b8b0;font-weight:500}
+
+/* СОЦИАЛЬНОЕ ДОКАЗАТЕЛЬСТВО */
+.proof{background:#3a3a3a;padding:20px 32px;display:flex;justify-content:center;gap:0}
+.proof-item{flex:1;text-align:center;border-right:.5px solid rgba(247,243,240,.1);padding:6px 0}
+.proof-item:last-child{border-right:none}
+.proof-num{font-size:24px;font-weight:700;color:#F7F3F0}
+.proof-lbl{font-size:10px;color:#888;margin-top:2px;font-weight:500}
+
+/* SECTIONS */
+.s{padding:48px 32px}
+.sl{font-size:10px;letter-spacing:.13em;color:#B3542A;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.sh{font-size:20px;font-weight:700;color:#3a3a3a;margin-bottom:24px}
+.s-dark{background:#505050}.s-dark .sh{color:#F7F3F0}.s-dark .sl{color:#E0D5C8}
+.s-beige{background:#E0D5C8}
+.s-white{background:#F7F3F0}
+
+/* УЧАСТНИКИ — главный новый блок */
+.members-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.mem-card{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:16px;text-align:center;transition:box-shadow .2s;cursor:pointer}
+.mem-card:hover{box-shadow:0 4px 16px rgba(114,47,55,.12)}
+.mem-ava{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#F7F3F0}
+.mem-name{font-size:12px;font-weight:600;color:#3a3a3a;margin-bottom:3px}
+.mem-spec{font-size:10px;color:#B3542A;font-weight:500;margin-bottom:3px}
+.mem-city{font-size:10px;color:#aaa}
+.members-footer{text-align:center}
+.btn-rust{background:#B3542A;color:#F7F3F0;border:none;padding:10px 24px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* 3 ОСНОВЫ */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.card{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:18px}
+.ci{font-size:20px;margin-bottom:10px}
+.ct{font-size:13px;font-weight:600;color:#3a3a3a;margin-bottom:5px}
+.cd{font-size:11px;color:#888;line-height:1.6}
+
+/* ДЛЯ КОГО */
+.per{background:#fff;border-radius:12px;padding:20px;border:.5px solid rgba(60,60,60,.1)}
+.ptag{font-size:9px;letter-spacing:.11em;color:#B3542A;text-transform:uppercase;margin-bottom:5px;font-weight:700}
+.pn{font-size:14px;font-weight:700;color:#3a3a3a;margin-bottom:6px}
+.pd{font-size:11px;color:#666;line-height:1.6}
+
+/* СОБЫТИЯ */
+.ev-card{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;overflow:hidden}
+.ev-top{background:#3a3a3a;padding:14px}
+.ev-date{font-size:9px;color:#b8b0ac;letter-spacing:.08em;font-weight:600}
+.ev-title{font-size:13px;font-weight:600;color:#F7F3F0;margin-top:3px}
+.ev-body{padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.ev-tag{font-size:9px;background:#F7F3F0;color:#B3542A;padding:2px 8px;border-radius:4px;font-weight:600}
+.ev-desc{font-size:11px;color:#888;line-height:1.4;margin-top:5px}
+.btn-ev-sm{background:#B3542A;color:#F7F3F0;border:none;padding:6px 12px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0}
+
+/* ЦЕННОСТИ */
+.vc{background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.15);border-radius:12px;padding:18px}
+.vnum{font-size:24px;font-weight:700;color:rgba(247,243,240,.15);margin-bottom:6px}
+.vt{font-size:13px;font-weight:600;color:#F7F3F0;margin-bottom:5px}
+.vd{font-size:11px;color:#b8b0ac;line-height:1.55}
+
+/* ЭКОСИСТЕМА */
+.dc{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dc.dim{opacity:.42}
+.dn{font-size:12px;font-weight:600;color:#3a3a3a}
+.dd{font-size:11px;color:#888;line-height:1.35}
+.dbadge{font-size:9px;background:#E0D5C8;color:#B3542A;padding:2px 8px;border-radius:4px;align-self:flex-start;margin-top:auto;font-weight:600}
+.dbadge.open{background:#722F37;color:#f5c0b8}
+
+/* МЕДИА */
+.mc{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:16px}
+.mt{font-size:9px;color:#B3542A;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.mn{font-size:12px;font-weight:600;color:#3a3a3a;line-height:1.4;margin-bottom:6px}
+.md{font-size:10px;color:#aaa;font-weight:500}
+.more{font-size:11px;color:#B3542A;text-align:right;margin-top:10px;font-weight:600;cursor:pointer}
+
+/* ОТЗЫВЫ */
+.rc{background:#fff;border:.5px solid rgba(60,60,60,.1);border-radius:12px;padding:20px}
+.rc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.rc-ava{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#F7F3F0;flex-shrink:0}
+.rc-name{font-size:12px;font-weight:700;color:#3a3a3a}
+.rc-role{font-size:10px;color:#B3542A;font-weight:500;margin-top:1px}
+.rc-city{font-size:10px;color:#aaa;margin-top:1px}
+.rq{font-size:11px;color:#555;line-height:1.7;font-style:italic}
+
+/* ФИНАЛЬНЫЙ CTA */
+.fin{background:#3a3a3a;padding:60px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ft{font-size:24px;font-weight:700;color:#F7F3F0}
+.fs{font-size:12px;color:#b8b0ac;max-width:360px;line-height:1.7}
+.frow{display:flex;gap:10px}
+.btn-cta{background:#B3542A;color:#F7F3F0;border:none;padding:12px 26px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-cta-out{background:transparent;color:#F7F3F0;border:1.5px solid rgba(247,243,240,.3);padding:11px 26px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* FOOTER */
+.footer{background:#3a3a3a;padding:40px 32px 0}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding-bottom:28px;border-bottom:.5px solid rgba(247,243,240,.1)}
+.flogo{font-size:15px;font-weight:700;color:#F7F3F0;letter-spacing:.04em;margin-bottom:8px}
+.fdesc{font-size:10px;color:#9a928a;line-height:1.6;max-width:190px;margin-bottom:14px}
+.fsocs{display:flex;gap:6px}
+.fsoc{width:26px;height:26px;border-radius:6px;border:.5px solid rgba(247,243,240,.16);display:flex;align-items:center;justify-content:center;font-size:10px;color:#b0a89e;font-weight:700}
+.fctitle{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#B3542A;margin-bottom:10px;font-weight:700}
+.flnk{display:block;font-size:10px;color:#9a928a;margin-bottom:6px;font-weight:500}
+.flnk.dim{color:#5e5a56}
+.fsb{font-size:8px;background:#722F37;color:#f5c0b8;padding:1px 4px;border-radius:3px;margin-left:3px}
+.fbot{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.fcopy{font-size:10px;color:#5e5a56;font-weight:500}
+.fpol{display:flex;gap:16px}
+.fpl{font-size:10px;color:#5e5a56;font-weight:500}
+
+.divider{height:1px;background:rgba(60,60,60,.09);margin:0 32px}
+</style>
+
+<div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nlogo">Артель</div>
+  <div class="nlinks">
+    <span class="nlink on">Главная</span>
+    <span class="nlink">Сообщество</span>
+    <span class="nlink">Клубный дом</span>
+    <span class="nlink">Медиапортал</span>
+    <span class="nlink">Образование<span class="nb">скоро</span></span>
+    <span class="nlink">Наука и Технологии<span class="nb">скоро</span></span>
+    <span class="nlink">Промышленность<span class="nb">скоро</span></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="nav-btn">Вступить</button>
+    <div class="nav-ava">МК</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-lbl">Клубный дом и сообщество</div>
+      <div class="hero-tit">Место, где опыт в лёгкой промышленности становится общим</div>
+      <div class="hero-sub">Специалисты делятся наработками, новички получают поддержку. События рождаются из запросов участников — не сверху вниз.</div>
+      <div class="hero-btns">
+        <button class="btn-white">Вступить в Артель</button>
+        <button class="btn-ghost">Узнать подробнее</button>
+      </div>
+    </div>
+    <div>
+      <div class="hero-people"> 
+        <div class="hp-title">Участники сообщества</div>
+        <div class="hp-grid">
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(247,243,240,.25)">МК</div><div class="hp-name">Мария К.</div><div class="hp-spec">Дизайнер</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(179,84,42,.6)">АС</div><div class="hp-name">Алексей С.</div><div class="hp-spec">Инженер</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(247,243,240,.2)">ЕВ</div><div class="hp-name">Елена В.</div><div class="hp-spec">Швея</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(179,84,42,.5)">ДН</div><div class="hp-name">Дарья Н.</div><div class="hp-spec">Модельер</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(247,243,240,.2)">ИП</div><div class="hp-name">Илья П.</div><div class="hp-spec">Конструктор</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(179,84,42,.4)">НО</div><div class="hp-name">Надя О.</div><div class="hp-spec">Байер</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(247,243,240,.15)">ВМ</div><div class="hp-name">Виктор М.</div><div class="hp-spec">Технолог</div></div>
+          <div class="hp-card"><div class="hp-ava" style="background:rgba(179,84,42,.55)">ОТ</div><div class="hp-name">Ольга Т.</div><div class="hp-spec">Дизайнер</div></div>
+        </div>
+        <div class="hp-more">и ещё 240+ специалистов →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЦИФРЫ ДОВЕРИЯ -->
+<div class="proof">
+  <div class="proof-item"><div class="proof-num">260+</div><div class="proof-lbl">участников</div></div>
+  <div class="proof-item"><div class="proof-num">18</div><div class="proof-lbl">городов</div></div>
+  <div class="proof-item"><div class="proof-num">47</div><div class="proof-lbl">мероприятий проведено</div></div>
+  <div class="proof-item"><div class="proof-num">5</div><div class="proof-lbl">лет в отрасли</div></div>
+  <div class="proof-item"><div class="proof-num">12</div><div class="proof-lbl">партнёров</div></div>
+</div>
+
+<!-- УЧАСТНИКИ — НОВЫЙ БЛОК -->
+<section class="s s-white">
+  <div class="sl">Сообщество</div>
+  <div class="sh">Познакомьтесь с участниками</div>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:16px;
+    margin-top:24px;
+    margin-bottom:24px;
+  ">
+
+    <!-- Карточка -->
+    <div style="
+      background:#fff;
+      border:1px solid rgba(60,60,60,.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        height:220px;
+        background:#F7F3F0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        <div style="
+          width:84px;
+          height:84px;
+          border-radius:50%;
+          background:#722F37;
+          color:#fff;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:26px;
+          font-weight:700;
+        ">
+          АС
+        </div>
+      </div>
+
+      <div style="padding:16px">
+
+        <div style="
+          font-size:15px;
+          font-weight:600;
+          color:#3a3a3a;
+          margin-bottom:4px;
+        ">
+          Александр Смирнов
+        </div>
+
+        <div style="
+          font-size:12px;
+          color:#999;
+          margin-bottom:10px;
+        ">
+          34 года
+        </div>
+
+        <span style="
+          display:inline-block;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:20px;
+          padding:4px 10px;
+          font-size:10px;
+          font-weight:600;
+          margin-bottom:12px;
+        ">
+          Резидент
+        </span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+          <div style="
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            border:4px solid #722F37;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:700;
+            color:#722F37;
+          ">
+            92
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:600;">
+              Вовлечённость
+            </div>
+          </div>
+        </div>
+
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          gap:6px;
+          margin-bottom:12px;
+        ">
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Лазерный цех
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Электроника
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            3D-печать
+          </span>
+        </div>
+
+        <div style="font-size:12px;margin-bottom:6px;">
+          alex@example.com
+        </div>
+
+        <div style="font-size:12px;margin-bottom:12px;">
+          +7 (999) 123-45-67
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <span>VK</span>
+          <span>TG</span>
+        </div>
+
+      </div>
+    </div>
+    <div style="
+      background:#fff;
+      border:1px solid rgba(60,60,60,.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        height:220px;
+        background:#F7F3F0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        <div style="
+          width:84px;
+          height:84px;
+          border-radius:50%;
+          background:#722F37;
+          color:#fff;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:26px;
+          font-weight:700;
+        ">
+          ДЯ
+        </div>
+      </div>
+
+      <div style="padding:16px">
+
+        <div style="
+          font-size:15px;
+          font-weight:600;
+          color:#3a3a3a;
+          margin-bottom:4px;
+        ">
+          Денис Яхимчик
+        </div>
+
+        <div style="
+          font-size:12px;
+          color:#999;
+          margin-bottom:10px;
+        ">
+          29 лет
+        </div>
+
+        <span style="
+          display:inline-block;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:20px;
+          padding:4px 10px;
+          font-size:10px;
+          font-weight:600;
+          margin-bottom:12px;
+        ">
+          Резидент
+        </span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+          <div style="
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            border:4px solid #722F37;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:700;
+            color:#722F37;
+          ">
+            98
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:600;">
+              Вовлечённость
+            </div>
+          </div>
+        </div>
+
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          gap:6px;
+          margin-bottom:12px;
+        ">
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Лазерный цех
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Электроника
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            3D-печать
+          </span>
+        </div>
+
+        <div style="font-size:12px;margin-bottom:6px;">
+          denisyah@example.com
+        </div>
+
+        <div style="font-size:12px;margin-bottom:12px;">
+          +7 (999) 140-67-90
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <span>TG</span>
+        </div>
+
+      </div>
+    </div>
+    <div style="
+      background:#fff;
+      border:1px solid rgba(60,60,60,.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        height:220px;
+        background:#F7F3F0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        <div style="
+          width:84px;
+          height:84px;
+          border-radius:50%;
+          background:#722F37;
+          color:#fff;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:26px;
+          font-weight:700;
+        ">
+          МШ
+        </div>
+      </div>
+
+      <div style="padding:16px">
+
+        <div style="
+          font-size:15px;
+          font-weight:600;
+          color:#3a3a3a;
+          margin-bottom:4px;
+        ">
+          Мирослава Шабанова
+        </div>
+
+        <div style="
+          font-size:12px;
+          color:#999;
+          margin-bottom:10px;
+        ">
+          24 года
+        </div>
+
+        <span style="
+          display:inline-block;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:20px;
+          padding:4px 10px;
+          font-size:10px;
+          font-weight:600;
+          margin-bottom:12px;
+        ">
+          Резидент
+        </span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+          <div style="
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            border:4px solid #722F37;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:700;
+            color:#722F37;
+          ">
+            90
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:600;">
+              Вовлечённость
+            </div>
+          </div>
+        </div>
+
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          gap:6px;
+          margin-bottom:12px;
+        ">
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Модельер
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Дизайнер
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Швея
+          </span>
+        </div>
+
+        <div style="font-size:12px;margin-bottom:6px;">
+          miro123@example.com
+        </div>
+
+        <div style="font-size:12px;margin-bottom:12px;">
+          +7 (999) 123-45-67
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <span>VK</span>
+          <span>TG</span>
+          <span>MAX</span>
+        </div>
+
+      </div>
+    </div>
+    <div style="
+      background:#fff;
+      border:1px solid rgba(60,60,60,.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        height:220px;
+        background:#F7F3F0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        <div style="
+          width:84px;
+          height:84px;
+          border-radius:50%;
+          background:#722F37;
+          color:#fff;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:26px;
+          font-weight:700;
+        ">
+          ЛЕ
+        </div>
+      </div>
+
+      <div style="padding:16px">
+
+        <div style="
+          font-size:15px;
+          font-weight:600;
+          color:#3a3a3a;
+          margin-bottom:4px;
+        ">
+          Леонид Есипов
+        </div>
+
+        <div style="
+          font-size:12px;
+          color:#999;
+          margin-bottom:10px;
+        ">
+          37 лет
+        </div>
+
+        <span style="
+          display:inline-block;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:20px;
+          padding:4px 10px;
+          font-size:10px;
+          font-weight:600;
+          margin-bottom:12px;
+        ">
+          Резидент
+        </span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+          <div style="
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            border:4px solid #722F37;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:700;
+            color:#722F37;
+          ">
+            95
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:600;">
+              Вовлечённость
+            </div>
+          </div>
+        </div>
+
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          gap:6px;
+          margin-bottom:12px;
+        ">
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Лазерный цех
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Электроника
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            3D-печать
+          </span>
+        </div>
+
+        <div style="font-size:12px;margin-bottom:6px;">
+          leonid@example.com
+        </div>
+
+        <div style="font-size:12px;margin-bottom:12px;">
+          +7 (999) 999-99-99
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <span>VK</span>
+        </div>
+
+      </div>
+    </div>
+    <div style="
+      background:#fff;
+      border:1px solid rgba(60,60,60,.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        height:220px;
+        background:#F7F3F0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        <div style="
+          width:84px;
+          height:84px;
+          border-radius:50%;
+          background:#722F37;
+          color:#fff;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:26px;
+          font-weight:700;
+        ">
+          МП
+        </div>
+      </div>
+
+      <div style="padding:16px">
+
+        <div style="
+          font-size:15px;
+          font-weight:600;
+          color:#3a3a3a;
+          margin-bottom:4px;
+        ">
+          Мария Попова
+        </div>
+
+        <div style="
+          font-size:12px;
+          color:#999;
+          margin-bottom:10px;
+        ">
+          28 лет
+        </div>
+
+        <span style="
+          display:inline-block;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:20px;
+          padding:4px 10px;
+          font-size:10px;
+          font-weight:600;
+          margin-bottom:12px;
+        ">
+          Резидент
+        </span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+          <div style="
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            border:4px solid #722F37;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:700;
+            color:#722F37;
+          ">
+            89
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:600;">
+              Вовлечённость
+            </div>
+          </div>
+        </div>
+
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          gap:6px;
+          margin-bottom:12px;
+        ">
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Модельер
+          </span>
+
+          <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            Швея
+          </span>
+
+           <span style="
+            background:#F7F3F0;
+            border-radius:999px;
+            padding:4px 8px;
+            font-size:11px;
+          ">
+            3D-печать
+          </span>
+
+        </div>
+
+        <div style="font-size:12px;margin-bottom:6px;">
+          maria@example.com
+        </div>
+
+        <div style="font-size:12px;margin-bottom:12px;">
+          +7 (999) 100-00-00
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <span>VK</span>
+          <span>TG</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="members-footer">
+    <button class="btn-rust">Смотреть всех участников →</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 3 ОСНОВЫ -->
+<section class="s s-white">
+  <div class="sl">О сообществе</div>
+  <div class="sh">Три основы Артели</div>
+  <div class="g3">
+    <div class="card"><div class="ci">◎</div><div class="ct">Обмен опытом</div><div class="cd">Опытные делятся наработками. Знания работают на отрасль, а не уходят в стол.</div></div>
+    <div class="card"><div class="ci">◉</div><div class="ct">Поддержка новичков</div><div class="cd">Наставники и живое сообщество вместо одиночества на старте.</div></div>
+    <div class="card"><div class="ci">◈</div><div class="ct">События снизу вверх</div><div class="cd">Программа рождается из запросов участников. Каждый влияет на происходящее.</div></div>
+  </div>
+</section>
+
+<!-- ДЛЯ КОГО -->
+<section class="s s-white" style="padding-top:0">
+  <div class="sl">Для кого</div>
+  <div class="sh">Узнайте себя</div>
+  <div class="g2">
+    <div class="per"><div class="ptag">Опытный специалист</div><div class="pn">Вы уже в отрасли и хотите делиться</div><div class="pd">Годы практики и собственные методы. Здесь ваш опыт находит аудиторию и становится частью экосистемы.</div></div>
+    <div class="per"><div class="ptag">Начинающий</div><div class="pn">Вы в начале пути и ищете опору</div><div class="pd">Много вопросов, мало ориентиров. Артель даёт доступ к людям, которые уже прошли этот путь.</div></div>
+  </div>
+</section>
+
+<!-- СОБЫТИЯ -->
+<section class="s s-white" style="padding-top:0">
+  <div class="sl">Жизнь Артели</div>
+  <div class="sh">Ближайшие события</div>
+  <div class="g3">
+    <div class="ev-card">
+      <div class="ev-top"><div class="ev-date">14 ИЮНЯ · 19:00</div><div class="ev-title">Разбор производственных кейсов</div></div>
+      <div style="padding:12px 14px"><span class="ev-tag">Мастермайнд</span><div class="ev-desc" style="margin-top:6px;margin-bottom:10px">Участники делятся реальными ситуациями — разбираем вместе</div><button class="btn-ev-sm">Записаться</button></div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-top"><div class="ev-date">21 ИЮНЯ · 18:00</div><div class="ev-title">Нетворкинг для новичков</div></div>
+      <div style="padding:12px 14px"><span class="ev-tag">Встреча</span><div class="ev-desc" style="margin-top:6px;margin-bottom:10px">Знакомство, вопросы, первые связи в индустрии</div><button class="btn-ev-sm">Записаться</button></div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-top"><div class="ev-date">28 ИЮНЯ · 18:30</div><div class="ev-title">Лекция: устойчивое производство</div></div>
+      <div style="padding:12px 14px"><span class="ev-tag">Лекция</span><div class="ev-desc" style="margin-top:6px;margin-bottom:10px">Практик о том, как выстроить процессы без потерь</div><button class="btn-ev-sm">Записаться</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЦЕННОСТИ -->
+<section class="s s-dark">
+  <div class="sl">Ценности</div>
+  <div class="sh">Во что мы верим</div>
+  <div class="g4">
+    <div class="vc"><div class="vnum">01</div><div class="vt">Горизонталь</div><div class="vd">Нет иерархии мнений. Каждый голос важен.</div></div>
+    <div class="vc"><div class="vnum">02</div><div class="vt">Открытость</div><div class="vd">Знания не закрываются. Делиться — значит усиливать.</div></div>
+    <div class="vc"><div class="vnum">03</div><div class="vt">Соавторство</div><div class="vd">Каждый участник — не зритель, а создатель.</div></div>
+    <div class="vc"><div class="vnum">04</div><div class="vt">Живое дело</div><div class="vd">Ремесло — это будущее, которое строим вместе.</div></div>
+  </div>
+</section>
+
+<!-- ЭКОСИСТЕМА -->
+<section class="s s-white">
+  <div class="sl">Экосистема</div>
+  <div class="sh">Как устроена Артель</div>
+  <div class="g5">
+    <div class="dc"><div style="font-size:18px;color:#722F37;margin-bottom:6px">⊕</div><div class="dn">Сообщество</div><div class="dd">Люди, события и взаимная поддержка</div><div class="dbadge open">Открыто</div></div>
+    <div class="dc"><div style="font-size:18px;color:#722F37;margin-bottom:6px">⊞</div><div class="dn">Клубный дом</div><div class="dd">Пространство для встреч и диалога</div><div class="dbadge open">Открыто</div></div>
+    <div class="dc dim"><div style="font-size:18px;color:#aaa;margin-bottom:6px">⊟</div><div class="dn">Образование</div><div class="dd">Курсы от практиков отрасли</div><div class="dbadge">Скоро</div></div>
+    <div class="dc dim"><div style="font-size:18px;color:#aaa;margin-bottom:6px">⊠</div><div class="dn">Маркетплейс</div><div class="dd">Продукты и услуги участников</div><div class="dbadge">Скоро</div></div>
+    <div class="dc dim"><div style="font-size:18px;color:#aaa;margin-bottom:6px">⊡</div><div class="dn">Биржа</div><div class="dd">Проекты и вакансии в отрасли</div><div class="dbadge">Скоро</div></div>
+  </div>
+</section>
+
+<!-- МЕДИА -->
+<section class="s s-beige">
+  <div class="sl">Медиапортал</div>
+  <div class="sh">Последние материалы</div>
+  <div class="g3">
+    <div class="mc"><div class="mt">Статья</div><div class="mn">Как малый швейный бизнес выходит на маркетплейсы</div><div class="md">3 июня 2026</div></div>
+    <div class="mc"><div class="mt">Интервью</div><div class="mn">«Я пришла без опыта — через год открыла цех»</div><div class="md">27 мая 2026</div></div>
+    <div class="mc"><div class="mt">Разбор</div><div class="mn">Ткани, которые не продаются: почему и что делать</div><div class="md">20 мая 2026</div></div>
+  </div>
+  <div class="more">Все материалы →</div>
+</section>
+
+<!-- ОТЗЫВЫ — с аватаром и специальностью -->
+<section class="s s-white">
+  <div class="sl">Голоса Артели</div>
+  <div class="sh">Что говорят участники</div>
+  <div class="g3">
+    <div class="rc">
+      <div class="rc-head">
+        <div class="rc-ava" style="background:#722F37">МК</div>
+        <div><div class="rc-name">Мария Кузнецова</div><div class="rc-role">Дизайнер</div><div class="rc-city">Москва · 12 лет в отрасли</div></div>
+      </div>
+      <div class="rq">«Впервые нашла людей, с которыми можно говорить на одном языке — о производстве, ткани, реальных проблемах»</div>
+    </div>
+    <div class="rc">
+      <div class="rc-head">
+        <div class="rc-ava" style="background:#B3542A">АС</div>
+        <div><div class="rc-name">Алексей Соколов</div><div class="rc-role">Владелец производства</div><div class="rc-city">Санкт-Петербург</div></div>
+      </div>
+      <div class="rq">«Пришёл на первое мероприятие — через неделю договорился о партнёрстве с двумя участниками. Это работает»</div>
+    </div>
+    <div class="rc">
+      <div class="rc-head">
+        <div class="rc-ava" style="background:#505050">ЕВ</div>
+        <div><div class="rc-name">Елена Власова</div><div class="rc-role">Начинающий технолог</div><div class="rc-city">Казань</div></div>
+      </div>
+      <div class="rq">«Здесь не оценивают новичков — объясняют. Мне очень не хватало такой среды»</div>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ CTA -->
+<section class="fin">
+  <div class="ft">Станьте частью Артели</div>
+  <div class="fs">Участник или партнёр — выберите свой формат и присоединяйтесь к сообществу, которое строит будущее отрасли</div>
+  <div class="frow">
+    <button class="btn-cta">Вступить в сообщество</button>
+    <button class="btn-cta-out">Стать партнёром</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="ftop">
+    <div>
+      <div class="flogo">Артель</div>
+      <div class="fdesc">Клубный дом и сообщество для специалистов лёгкой промышленности и моды</div>
+      <div class="fsocs"><div class="fsoc">TG</div><div class="fsoc">VK</div><div class="fsoc">ДЗ</div></div>
+    </div>
+    <div>
+      <div class="fctitle">Разделы</div>
+      <span class="flnk">Сообщество</span><span class="flnk">Клубный дом</span><span class="flnk">Медиапортал</span>
+      <span class="flnk dim">Образование<span class="fsb">скоро</span></span>
+      <span class="flnk dim">Маркетплейс<span class="fsb">скоро</span></span>
+      <span class="flnk dim">Биржа<span class="fsb">скоро</span></span>
+    </div>
+    <div>
+      <div class="fctitle">Партнёрам</div>
+      <span class="flnk">Стать партнёром</span><span class="flnk">Бренд-гайд</span><span class="flnk">Медиакит</span>
+    </div>
+    <div>
+      <div class="fctitle">Контакты</div>
+      <span class="flnk">spaceartel.ru</span><span class="flnk">@spaceartel1</span><span class="flnk">@spaceartel</span>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">© 2026 Артель. Все права защищены</div>
+    <div class="fpol"><span class="fpl">Политика конфиденциальности</span><span class="fpl">Пользовательское соглашение</span></div>
+  </div>
+</div>
+
+</div>
